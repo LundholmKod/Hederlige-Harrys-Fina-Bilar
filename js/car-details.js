@@ -21,6 +21,7 @@ if (selectedCar) {
     carImage.src = selectedCar.imageUrl;
     carImage.alt = selectedCar.type;
 
+     calculateLoan(selectedCar.price);
 } else {
 
     document.getElementById("car-name").textContent =

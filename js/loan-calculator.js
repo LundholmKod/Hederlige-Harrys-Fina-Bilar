@@ -20,10 +20,10 @@ function calculateMonthlyPayment () {
   const years = yearsInput.valueAsNumber;
 
   // Låneperioden måste vara ett heltal större än 0. Om det inte är det, visas ett felmeddelande.
-if (!Number.isInteger(years) || years < 1) {
-    result.textContent = "Vänligen ange ett giltigt antal år (heltal större än 0).";
-    return;
-  }
+if (!Number.isInteger(years) || years < 1 || years > 10) {
+  result.textContent = "Ange ett heltal mellan 1 och 10 år.";
+  return;
+}
 
   // Skriver ut talen så att vi kan kontrollera dem i konsolen.
   console.log("Lånebelopp:", amount);
