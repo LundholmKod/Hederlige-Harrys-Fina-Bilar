@@ -1,108 +1,239 @@
-<!-- Bilsidan visar information om den bil besökaren har valt.
-     JavaScript ska senare hämta rätt bil från den gemensamma listan.
-     Lånekalkylatorn ska visas under bilinformationen. -->
-
 <!DOCTYPE html>
 <html lang="sv">
 
 <head>
-    <!-- Gör att svenska tecken visas korrekt -->
     <meta charset="UTF-8">
-
-    <!-- Anpassar sidan efter skärmens storlek -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Sidans titel i webbläsaren -->
     <title>Bilsida | Hederlige Harrys</title>
 
-    <!-- Bootstrap för layout och responsiv design -->
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Gruppens gemensamma CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/nav.css">
     <link rel="stylesheet" href="css/footer.css">
+
+    <!-- CSS för detaljsidan -->
+    <link rel="stylesheet" href="css/car-details.css">
 </head>
 
 <body>
 
-    <!-- Navigation laddas in av JavaScript -->
     <header id="nav-container"></header>
 
-    <!-- Huvudinnehållet på bilsidan -->
-    <main class="container">
+    <main class="container car-details-page">
 
-        <!-- Länk tillbaka till startsidan -->
-        <a href="index.html">← Tillbaka till alla bilar</a>
+        <!-- Tillbaka till startsidan -->
+        <a href="index.html" class="back-link">
+            ← Tillbaka till alla bilar
+        </a>
 
-        <!-- Bootstrap-rad med bilbild och bilinformation.
-             På större skärmar visas de bredvid varandra.
-             På mindre skärmar visas de under varandra. -->
-        <section class="row mt-4 g-4">
+        <!-- Bilens namn och årsmodell -->
+        <section class="car-heading">
+            <h1 id="car-name"></h1>
+            <p id="car-year"></p>
+        </section>
 
-            <!-- Vänster kolumn: bilens bild -->
-            <section class="col-md-6">
+        <!-- Bildgalleri och lånekalkylator -->
+        <section id="car-content">
 
-                <!-- Tillfällig bild som senare byts av JavaScript -->
-                <img src="images/VolvoXC90.jpg"
-                     alt="Volvo XC90"
-                     class="img-fluid">
+            <section class="car-overview">
+
+                <!-- Bildgalleri -->
+                <section class="car-gallery">
+
+                    <section class="main-image-container">
+
+                        <img id="car-image"
+                             class="main-car-image"
+                             alt="">
+
+                        <button id="previous-image"
+                                class="gallery-button previous-image"
+                                type="button"
+                                aria-label="Föregående bild">
+                            &#10094;
+                        </button>
+
+                        <button id="next-image"
+                                class="gallery-button next-image"
+                                type="button"
+                                aria-label="Nästa bild">
+                            &#10095;
+                        </button>
+
+                    </section>
+
+                    <!-- Mindre bilder -->
+                    <section id="car-thumbnails"
+                             class="car-thumbnails">
+                    </section>
+
+                </section>
+
+                <!-- Pris och finansiering -->
+                <section class="finance-card">
+
+                    <p class="price-label">Bilens pris</p>
+
+                    <p id="car-price"></p>
+
+                    <!-- Lånekalkylator -->
+                    <section id="loan-calculator">
+
+                        <h2>Lånekalkylator</h2>
+
+                        <!-- Kontantinsats -->
+                        <section class="mb-3">
+
+                            <label for="loan-down-payment"
+                                   class="form-label">
+                                Kontantinsats (%)
+                            </label>
+
+                            <input id="loan-down-payment"
+                                   class="form-control"
+                                   type="number"
+                                   min="0"
+                                   max="50"
+                                   value="20">
+
+                            <small class="text-muted">
+                                Kontantinsats:
+                                <strong id="down-payment-result"></strong>
+                            </small>
+
+                        </section>
+
+                        <!-- Lånebelopp -->
+                        <section class="mb-3">
+
+                            <label for="loan-amount"
+                                   class="form-label">
+                                Lånebelopp (kr)
+                            </label>
+
+                            <input id="loan-amount"
+                                   class="form-control"
+                                   type="number"
+                                   readonly>
+
+                        </section>
+
+                        <!-- Ränta -->
+                        <section class="mb-3">
+
+                            <label for="loan-interest"
+                                   class="form-label">
+                                Ränta (%)
+                            </label>
+
+                            <input id="loan-interest"
+                                   class="form-control"
+                                   type="number"
+                                   value="15"
+                                   readonly>
+
+                        </section>
+
+                        <!-- Antal år -->
+                        <section class="mb-3">
+
+                            <label for="loan-years"
+                                   class="form-label">
+                                Antal år
+                            </label>
+
+                            <input id="loan-years"
+                                   class="form-control"
+                                   type="number"
+                                   min="1"
+                                   max="10"
+                                   value="5">
+
+                        </section>
+
+                        <!-- Restvärde -->
+                        <section class="mb-3">
+
+                            <label for="loan-residual"
+                                   class="form-label">
+                                Restvärde (%)
+                            </label>
+
+                            <input id="loan-residual"
+                                   class="form-control"
+                                   type="number"
+                                   min="0"
+                                   max="60"
+                                   value="30">
+
+                            <small class="text-muted">
+                                Kvarvarande skuld:
+                                <strong id="residual-result"></strong>
+                            </small>
+
+                        </section>
+
+                        <!-- Beräknad månadskostnad -->
+                        <p id="loan-result" aria-live="polite"></p>
+
+                        <small class="text-muted">
+                            Beräkningen är ett exempel och inkluderar
+                            inte eventuella avgifter.
+                            Restvärdet är den skuld som återstår
+                            efter låneperioden.
+                        </small>
+
+                    </section>
+
+                </section>
 
             </section>
 
-            <!-- Höger kolumn: information om bilen -->
-            <section class="col-md-6">
+            <!-- Bilspecifikationer -->
+            <section class="details-card">
 
-                <!-- Bilens namn hämtas senare med JavaScript -->
-                <h1 id="car-name" class="fw-bold mb-3"></h1>
+                <h2>Bilspecifikationer</h2>
 
-                <!-- Bilens årsmodell -->
-                <p id="car-year"></p>
+                <section id="car-specifications"
+                         class="specifications-grid">
+                </section>
 
-                <!-- Bilens pris -->
-                <p id="car-price" class="fs-3 fw-bold"></p>
+            </section>
+
+            <!-- Bilbeskrivning -->
+            <section class="details-card">
+
+                <h2>Beskrivning</h2>
+
+                <p id="car-description"></p>
+
+            </section>
+
+            <!-- Bilens utrustning -->
+            <section class="details-card">
+
+                <h2>Utrustning</h2>
+
+                <ul id="car-equipment"
+                    class="equipment-grid">
+                </ul>
 
             </section>
 
         </section>
 
-        <!-- Plats för lånekalkylator.
-             JavaScript behöver senare kopplas till denna sektion. -->
-    <section id="loan-calculator" class="mt-5">
-         <h2>Lånekalkylator</h2>
-
-         <p>
-        <label for="loan-amount">Lånebelopp (kr)</label>
-        <input id="loan-amount" type="number" readonly>
-         </p>
-
-         <p>
-        <label for="loan-interest">Ränta (%)</label>
-        <input id="loan-interest" type="number" value="15" readonly>
-        </p>
-
-    <p>
-        <label for="loan-years">Antal år</label>
-        <input id="loan-years" type="number" min="1" max="10" value="5">
-    </p>
-
-    <p id="loan-result"></p>
-</section>
     </main>
 
-    <!-- Footer laddas in av JavaScript -->
     <section id="footer-container"></section>
 
-    <!-- Laddar in gruppens gemensamma navigation och footer -->
+    <!-- JavaScript -->
     <script src="js/components.js"></script>
-
-    <!-- Gemensam lista med alla tio bilar -->
     <script src="js/cars-data.js"></script>
-
-    <!-- Laddar in JavaScript för lånekalkylatorn -->
     <script src="js/loan-calculator.js"></script>
-    
-    <!-- JavaScript som senare ska visa rätt bilinformation -->
     <script src="js/car-details.js"></script>
 
 </body>
