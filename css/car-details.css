@@ -1,0 +1,319 @@
+/* Huvudlayout för detaljsidan */
+
+main.car-details-page:has(#loan-calculator) {
+    display: block;
+    padding-top: 30px;
+    padding-bottom: 60px;
+}
+
+.car-details-page [hidden] {
+    display: none !important;
+}
+
+
+/* Tillbaka-länk */
+
+.back-link {
+    display: inline-block;
+    color: var(--dark-green);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Bilens rubrik */
+
+.car-heading {
+    margin-bottom: 25px;
+}
+
+.car-heading h1 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.car-heading p {
+    color: var(--text-muted);
+}
+
+
+/* Huvudlayout – Mobile First */
+
+#car-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+}
+
+.car-overview {
+    display: contents;
+}
+
+
+/* Bildgalleri */
+
+.car-gallery {
+    min-width: 0;
+}
+
+.main-image-container {
+    position: relative;
+}
+
+.main-car-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.gallery-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+}
+
+.previous-image {
+    left: 15px;
+}
+
+.next-image {
+    right: 15px;
+}
+
+.gallery-button:hover {
+    background-color: var(--dark-green);
+}
+
+
+/* Mindre bilder */
+
+.car-thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+.car-thumbnails:empty {
+    display: none;
+}
+
+.thumbnail-button {
+    flex-shrink: 0;
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.thumbnail-button img {
+    display: block;
+    width: 110px;
+    height: 75px;
+    object-fit: cover;
+}
+
+.thumbnail-button.active {
+    border-color: var(--primary-green);
+}
+
+
+/* Finansiering och informationskort */
+
+.finance-card,
+.details-card {
+    background-color: var(--white);
+    border: 1px solid #e1e6df;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+}
+
+.finance-card {
+    align-self: start;
+}
+
+.price-label {
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+#car-price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 25px;
+}
+
+
+/* Lånekalkylator */
+
+#loan-calculator {
+    border-top: 1px solid #e1e6df;
+    padding-top: 20px;
+}
+
+#loan-calculator h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+#loan-calculator label {
+    font-weight: 600;
+}
+
+#loan-calculator input {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+#loan-calculator input[readonly] {
+    background-color: var(--background);
+}
+
+#loan-result {
+    background-color: var(--light-green);
+    color: var(--dark-green);
+    padding: 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+
+/* Informationssektioner */
+
+.details-card {
+    margin-bottom: 0;
+}
+
+.details-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+
+/* Bilspecifikationer */
+
+.specifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.specification-item {
+    background-color: var(--background);
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.specification-item span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.specification-item strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 1.05rem;
+}
+
+
+/* Utrustningslista */
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.equipment-grid li::before {
+    content: "✓";
+    color: var(--dark-green);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+
+/* Anpassning för större skärmar */
+
+@media (min-width: 768px) {
+
+    #car-content {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto auto;
+
+        grid-template-areas:
+            "gallery finance"
+            "specifications finance"
+            "description description"
+            "equipment equipment";
+
+        align-items: start;
+    }
+
+    /* Bilbilden till vänster */
+
+    .car-gallery {
+        grid-area: gallery;
+    }
+
+    /* Lånekalkylatorn till höger */
+
+    .finance-card {
+        grid-area: finance;
+    }
+
+    /* Specifikationer direkt under bilbilden */
+
+    .details-card:has(#car-specifications) {
+        grid-area: specifications;
+    }
+
+    /* Beskrivning över hela sidans bredd */
+
+    .details-card:has(#car-description) {
+        grid-area: description;
+    }
+
+    /* Utrustning över hela sidans bredd */
+
+    .details-card:has(#car-equipment) {
+        grid-area: equipment;
+    }
+
+    .equipment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Anpassning för större datorskärmar */
+
+@media (min-width: 1200px) {
+
+    .specifications-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
