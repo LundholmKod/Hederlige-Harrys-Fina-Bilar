@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <section class="container py-5">
+
+
+        <form class="contact-form">
+
+            <h1>Kontakta oss</h1>
+
+            <section class="mb-3">
+                <label for="name" class="form-label">Namn</label>
+                <input type="text" id="name" class="form-control" required>
+            </section>
+
+            <section class="mb-3">
+                <label for="email" class="form-label">E-post</label>
+                <input type="email" id="email" class="form-control" required>
+            </section>
+
+            <section class="mb-3">
+                <label for="phone" class="form-label">Telefon</label>
+                <input type="tel" id="phone" class="form-control">
+            </section>
+
+            <section class="mb-3">
+                <label for="subject" class="form-label">Ärende</label>
+                <select id="subject" class="form-select">
+                    <option>Välj ett ärende</option>
+                    <option>Fråga om bil</option>
+                    <option>Provkörning</option>
+                    <option>Finansiering</option>
+                    <option>Övrigt</option>
+                </select>
+            </section>
+
+            <section class="mb-3">
+                <label for="message" class="form-label">Meddelande</label>
+                <textarea id="message" class="form-control" rows="5" required></textarea>
+            </section>
+
+            <section class="form-buttons">
+
+                <a href="index.html" class="back-link">
+                    &larr; Tillbaka till bilar
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Skicka
+                </button>
+
+            </section>
+
+        </form>
+
+    </section>
+
+</body>
+
+</html>
