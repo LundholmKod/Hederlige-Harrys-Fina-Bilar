@@ -160,3 +160,84 @@ font-weight: 700;
     height: auto;
     display: block;
 }
+/* Kontaktformulär */
+
+.contact-form {
+    box-sizing: border-box;
+    width: min(100%, 440px);
+    margin: 24px auto;
+    padding: 24px;
+    background-color: #7FC635;
+    border: 3px solid #00B3F7;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 179, 247, 0.45);
+}
+
+.contact-form h1 {
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+.contact-form section {
+    margin-bottom: 16px;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 2px solid #0099D6;
+    border-radius: 6px;
+    font-family: inherit;
+
+}
+
+.contact-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border: 0.5px solid #0099D6;
+    box-shadow: 0 0 0 0.3rem rgba(0, 153, 214, 0.25);
+    outline: none;
+}
+
+.form-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+    .contact-form {
+        margin: 12px auto;
+        padding: 18px;
+    }
+
+    .form-buttons {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .form-buttons .btn {
+        width: 100%;
+    }
+}
+
+.contact-form button:hover {
+    background-color: #0099D6;
+}
